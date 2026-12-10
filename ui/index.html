@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EKIS | Enterprise Knowledge Assistant</title>
+
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --background: #07151d;
+            --card: rgba(15, 35, 45, 0.78);
+            --border: rgba(130, 232, 216, 0.18);
+            --text: #effffc;
+            --muted: #9ab8b8;
+            --accent: #70e0cc;
+            --accent-dark: #174c4d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(
+                    circle at var(--mouse-x) var(--mouse-y),
+                    rgba(62, 220, 191, 0.20),
+                    transparent 28%
+                ),
+                linear-gradient(135deg, #07151d, #0d2933, #07151d);
+            transition: background 0.15s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(rgba(112, 224, 204, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(112, 224, 204, 0.06) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(1180px, 92%);
+            margin: auto;
+            padding: 30px 0 60px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            color: var(--accent);
+            font-weight: bold;
+            box-shadow: 0 0 24px rgba(112, 224, 204, 0.28);
+        }
+
+        .brand h2 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .hero {
+            max-width: 760px;
+            margin-bottom: 38px;
+        }
+
+        .hero-label {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 16px 0;
+            font-size: clamp(38px, 6vw, 74px);
+            line-height: 0.98;
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 22px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .card-description {
+            margin: 0 0 22px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            color: var(--text);
+            background: rgba(3, 15, 21, 0.72);
+            outline: none;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(112, 224, 204, 0.10);
+        }
+
+        button {
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 18px;
+            color: #06201f;
+            background: var(--accent);
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(112, 224, 204, 0.28);
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.55;
+        }
+
+        .ask-button {
+            margin-top: 14px;
+        }
+
+        .answer-box {
+            min-height: 150px;
+            margin-top: 22px;
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 18px;
+            color: #d9f8f2;
+            background: rgba(112, 224, 204, 0.06);
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .upload-zone {
+            margin: 18px 0;
+            padding: 28px 16px;
+            border: 1px dashed rgba(112, 224, 204, 0.48);
+            border-radius: 16px;
+            text-align: center;
+            color: var(--muted);
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragging {
+            border-color: var(--accent);
+            background: rgba(112, 224, 204, 0.08);
+        }
+
+        .upload-zone strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-button {
+            width: 100%;
+            margin-top: 14px;
+        }
+
+        .message {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .selected-file {
+            margin-top: 12px;
+            color: var(--accent);
+            font-size: 13px;
+        }
+
+        @media (max-width: 820px) {
+            header {
+                margin-bottom: 45px;
+            }
+
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <div class="brand">
+                <div class="brand-logo">EK</div>
+
+                <div>
+                    <h2>EKIS</h2>
+                    <p>Enterprise Knowledge Intelligence System</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Knowledge system online
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-label">Policy intelligence</div>
+
+            <h1>Ask your company knowledge base.</h1>
+
+            <p>
+                Search approved enterprise policies and receive grounded answers
+                from the documents your organization has indexed.
+            </p>
+        </section>
+
+        <main class="workspace">
+            <section class="card">
+                <h3>Ask EKIS</h3>
+
+                <p class="card-description">
+                    Ask a question about an available company policy.
+                </p>
+
+                <form id="question-form">
+                    <textarea
+                        id="question"
+                        placeholder="Example: When do I submit my travel expense claim?"
+                        required
+                    ></textarea>
+
+                    <button class="ask-button" id="ask-button" type="submit">
+                        Ask question
+                    </button>
+                </form>
+
+                <div class="answer-box" id="answer">
+                    Your answer will appear here.
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Upload policy</h3>
+
+                <p class="card-description">
+                    Upload a policy and select the employee group allowed to read it.
+                </p>
+
+                <label class="upload-zone" id="upload-zone" for="file-input">
+                    <strong>Drop a file here or click to browse</strong>
+                    Supported formats: TXT, PDF, DOCX, CSV, HTML
+                </label>
+
+                <input
+                    id="file-input"
+                    type="file"
+                    accept=".txt,.pdf,.docx,.csv,.html,.htm"
+                >
+
+                <div class="selected-file" id="selected-file">
+                    No file selected.
+                </div>
+
+                <select id="reader-group">
+                    <option value="all_employees">All employees</option>
+                    <option value="hr_compensation">HR compensation team</option>
+                    <option value="finance">Finance team</option>
+                    <option value="managers">Managers</option>
+                </select>
+
+                <button class="upload-button" id="upload-button" type="button">
+                    Upload and index
+                </button>
+
+                <div class="message" id="upload-message"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const questionForm = document.getElementById("question-form");
+        const questionInput = document.getElementById("question");
+        const answerBox = document.getElementById("answer");
+        const askButton = document.getElementById("ask-button");
+
+        const fileInput = document.getElementById("file-input");
+        const uploadZone = document.getElementById("upload-zone");
+        const selectedFile = document.getElementById("selected-file");
+        const readerGroup = document.getElementById("reader-group");
+        const uploadButton = document.getElementById("upload-button");
+        const uploadMessage = document.getElementById("upload-message");
+
+        document.addEventListener("pointermove", function (event) {
+            document.documentElement.style.setProperty(
+                "--mouse-x",
+                event.clientX + "px"
+            );
+
+            document.documentElement.style.setProperty(
+                "--mouse-y",
+                event.clientY + "px"
+            );
+        });
+
+        questionForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const question = questionInput.value.trim();
+
+            if (!question) {
+                answerBox.textContent = "Please enter a question.";
+                return;
+            }
+
+            askButton.disabled = true;
+            answerBox.textContent = "EKIS is searching the knowledge base...";
+
+            try {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        question: question
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "The request failed.");
+                }
+
+                answerBox.textContent = data.answer;
+            } catch (error) {
+                answerBox.textContent = error.message;
+            } finally {
+                askButton.disabled = false;
+            }
+        });
+
+        fileInput.addEventListener("change", function () {
+            if (fileInput.files.length > 0) {
+                selectedFile.textContent = fileInput.files[0].name;
+            }
+        });
+
+        uploadZone.addEventListener("dragover", function (event) {
+            event.preventDefault();
+            uploadZone.classList.add("dragging");
+        });
+
+        uploadZone.addEventListener("dragleave", function () {
+            uploadZone.classList.remove("dragging");
+        });
+
+        uploadZone.addEventListener("drop", function (event) {
+            event.preventDefault();
+            uploadZone.classList.remove("dragging");
+
+            if (event.dataTransfer.files.length > 0) {
+                fileInput.files = event.dataTransfer.files;
+                selectedFile.textContent = fileInput.files[0].name;
+            }
+        });
+
+        uploadButton.addEventListener("click", async function () {
+            if (fileInput.files.length === 0) {
+                uploadMessage.textContent = "Please select a file first.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+            formData.append("reader_group", readerGroup.value);
+
+            uploadButton.disabled = true;
+            uploadMessage.textContent = "Uploading and indexing...";
+
+            try {
+                const response = await fetch("/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Upload failed.");
+                }
+
+                uploadMessage.textContent =
+                    data.message || "File uploaded successfully.";
+            } catch (error) {
+                uploadMessage.textContent = error.message;
+            } finally {
+                uploadButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

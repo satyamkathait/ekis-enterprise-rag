@@ -1,0 +1,66 @@
+
+# Core LangChain and LangGraph
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langgraph
+
+# LLM providers
+langchain-groq
+langchain-openai
+
+# Embeddings and reranking
+langchain-huggingface
+sentence-transformers
+
+# Vector database
+qdrant-client
+langchain-qdrant
+
+# Keyword and hybrid search
+rank-bm25
+
+# Document processing
+pypdf
+pymupdf
+
+# Memory and persistence
+langgraph-checkpoint-sqlite
+
+# Guardrails and validation
+pydantic
+presidio-analyzer
+presidio-anonymizer
+spacy
+
+# MCP
+mcp
+langchain-mcp-adapters
+
+# Evaluation and monitoring
+ragas
+langsmith
+
+# Backend and frontend
+fastapi
+uvicorn
+streamlit
+
+# Utilities
+python-dotenv
+requests
+numpy
+pandas
+rich
+
+# Jupyter and testing
+ipykernel
+pytest
+docx2txt
+beautifulsoup4
+pinecone>=10,<11
+python-dotenv
+redis
+
+python-multipart

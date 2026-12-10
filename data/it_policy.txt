@@ -1,0 +1,17 @@
+NEXORA TECHNOLOGIES
+Information Technology Policy
+
+Password Security:
+Passwords must contain at least 12 characters.
+
+Multi-Factor Authentication:
+MFA is mandatory for all corporate accounts.
+
+VPN Access:
+Employees must use the corporate VPN for remote access.
+
+IT Support:
+Critical technical issues must receive an initial response within 30 minutes.
+
+Data Backup:
+Corporate databases are backed up every 24 hours.
