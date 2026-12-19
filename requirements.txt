@@ -5,7 +5,7 @@ langchain-core
 langchain-community
 langchain-text-splitters
 langgraph
-
+langsmith
 # LLM providers
 langchain-groq
 langchain-openai
@@ -62,5 +62,5 @@ beautifulsoup4
 pinecone>=10,<11
 python-dotenv
 redis
-
+streamlit
 python-multipart

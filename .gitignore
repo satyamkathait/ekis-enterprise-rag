@@ -10,3 +10,4 @@ qdrant_db/
 *.db
 .streamlit/secrets.toml
 data/uploads/
+evals/results.json

@@ -30,3 +30,11 @@ Open http://127.0.0.1:8000 to use the app, or http://127.0.0.1:8000/docs to expl
 ## Project status
 
 EKIS currently runs locally. The demo uses backend-configured employee groups. Employee sign-in and cloud deployment are planned. The repository includes fictional sample policies. Local credentials and files uploaded through the UI are excluded from Git.
+
+## Evaluate answers
+
+Run `./.venv/Scripts/python.exe -m evals.run_evals` from PowerShell in the project root.
+The cases in `evals/cases.json` check retrieval Hit@3, answer facts, citations,
+unsupported exceptions, restricted content, and prompt bypass attempts.
+The report is saved to `evals/results.json`. See `evals/README.md` for index
+requirements and how to interpret failures.
